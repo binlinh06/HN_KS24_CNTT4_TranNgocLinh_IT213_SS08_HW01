@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: SS08-HW01
+
+  datasource:
+    url: ${SUPABASE_DB_URL:jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?sslmode=require&prepareThreshold=0}
+    username: ${SUPABASE_DB_USERNAME:postgres.your_project_id}
+    password: ${SUPABASE_DB_PASSWORD:YourSecurePassword}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 2
+      idle-timeout: 30000
+      connection-timeout: 20000
+
+  ai:
+    model:
+      embedding: ollama
+    vectorstore:
+      pgvector:
+        table-name: vector_store
+        dimensions: 768
+        initialize-schema: true
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        model: nomic-embed-text
